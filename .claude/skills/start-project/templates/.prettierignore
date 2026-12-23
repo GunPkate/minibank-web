@@ -1,0 +1,5 @@
+dist
+.claude
+playwright-report
+test-results
+package-lock.json
