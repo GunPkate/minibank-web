@@ -135,9 +135,9 @@ for (const entry of fs.readdirSync(root, {
 }
 
 // Ask Tailwind which names produce CSS
-const css = fs.readFileSync("src/index.css", "utf8");
+const css = fs.readFileSync("src/app/globals.css", "utf8");
 const compiler = await compile(css, {
-  base: path.resolve("src"),
+  base: path.resolve("src/app"),
   loadStylesheet: async (id, base) => {
     if (id !== "tailwindcss") return { path: id, base, content: "" };
     const file = require.resolve("tailwindcss/index.css");

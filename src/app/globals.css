@@ -1,12 +1,16 @@
 @import "@fontsource-variable/outfit";
+@import "@fontsource-variable/noto-sans-thai";
 @import "tailwindcss";
-@source not "../.claude";
+@source not "../../.claude";
+@source not "../../page-sample";
 
 @custom-variant dark (&:is(.dark *));
 
 /* Fixed values: the same in light and dark */
 @theme {
-  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Outfit Variable", "Noto Sans Thai Variable", ui-sans-serif, system-ui,
+    sans-serif;
 
   --text-caption: 0.75rem;
   --text-caption--line-height: 1rem;
@@ -25,17 +29,17 @@
   --text-display-lg: 3rem;
   --text-display-lg--line-height: 3.75rem;
 
-  --color-brand-50: #ecf3ff;
-  --color-brand-100: #dde9ff;
-  --color-brand-200: #c2d6ff;
-  --color-brand-300: #9cb9ff;
-  --color-brand-400: #7592ff;
-  --color-brand-500: #465fff;
-  --color-brand-600: #3641f5;
-  --color-brand-700: #2a31d8;
-  --color-brand-800: #252dae;
-  --color-brand-900: #262e89;
-  --color-brand-950: #161950;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d0fae5;
+  --color-brand-200: #a4f4cf;
+  --color-brand-300: #5ee9b5;
+  --color-brand-400: #00bc7d;
+  --color-brand-500: #007a55;
+  --color-brand-600: #006045;
+  --color-brand-700: #004f3b;
+  --color-brand-800: #003d2e;
+  --color-brand-900: #003024;
+  --color-brand-950: #002c22;
 
   --shadow-control: 0 1px 2px 0 rgb(16 24 40 / 0.05);
   --shadow-overlay:
@@ -49,6 +53,8 @@
   --color-surface-field: var(--surface-field);
   --color-surface-overlay: var(--surface-overlay);
   --color-surface-hover: var(--surface-hover);
+
+  --color-backdrop: rgb(16 24 40 / 0.5);
 
   --color-line: var(--line);
   --color-line-soft: var(--line-soft);
@@ -95,9 +101,9 @@
   --ink-muted: #5f6777;
   --ink-faint: #5f6777;
 
-  --brand-soft: #ecf3ff;
-  --brand-ink: #3641f5;
-  --focus: #465fff;
+  --brand-soft: #ecfdf5;
+  --brand-ink: #007a55;
+  --focus: #007a55;
 
   --success: var(--color-green-500);
   --success-soft: var(--color-green-50);
@@ -131,9 +137,9 @@
   --ink-muted: #99a1af;
   --ink-faint: #99a1af;
 
-  --brand-soft: rgb(70 95 255 / 0.12);
-  --brand-ink: #7592ff;
-  --focus: #7592ff;
+  --brand-soft: rgb(0 188 125 / 0.12);
+  --brand-ink: #00d492;
+  --focus: #00d492;
 
   --success-soft: rgb(0 201 80 / 0.15);
   --success-ink: var(--color-green-400);

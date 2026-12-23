@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/pages/**"
+  - "src/app/**"
   - "src/components/layout/**"
 ---
 

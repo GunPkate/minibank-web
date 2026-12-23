@@ -1,10 +1,12 @@
 import { expect, pages, test } from "./app";
 
-test("FR-01 every page opens with its title and without errors", async ({
-  app,
-}) => {
+test("every page opens with its title and without errors", async ({ app }) => {
   const errors: string[] = [];
   app.page.on("pageerror", (error) => errors.push(error.message));
+  // Also catches scripts and styles that the security policy blocks
+  app.page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
   for (const { path, heading } of pages) {
     await app.open(path);
     await expect(
@@ -25,4 +27,14 @@ test("NFR-02 no page scrolls sideways", async ({ app }) => {
     );
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
+});
+
+test("NFR-02 the menu opens and closes on a phone", async ({ app }) => {
+  test.skip((app.page.viewportSize()?.width ?? 0) > 1000, "phones only");
+  await app.page.getByRole("button", { name: "Open menu" }).click();
+  await app.goTo("Accounts");
+  await expect(app.page.getByRole("dialog", { name: "Menu" })).toBeHidden();
+
+  const drawer = await app.openTransfer();
+  await expect(drawer).toBeInViewport({ ratio: 1 });
 });

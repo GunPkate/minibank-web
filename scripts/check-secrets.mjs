@@ -1,4 +1,5 @@
-// Stops the build when something that looks like a secret is in dist/.
+// Stops the build when something that looks like a secret is in the files
+// that browsers download.
 // This finds common key formats only. It is not a full secret scanner.
 import fs from "node:fs";
 import path from "node:path";
@@ -16,7 +17,7 @@ const patterns = {
 };
 
 const problems = [];
-for (const entry of fs.readdirSync("dist", {
+for (const entry of fs.readdirSync(".next/static", {
   recursive: true,
   withFileTypes: true,
 })) {

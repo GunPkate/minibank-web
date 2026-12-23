@@ -1,0 +1,11 @@
+.claude
+REQUIREMENTS.md
+.next
+next-env.d.ts
+e2e/history-notifications.spec.ts
+e2e/overview-accounts.spec.ts
+e2e/transfer.spec.ts
+package-lock.json
+page-sample
+playwright-report
+test-results

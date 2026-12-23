@@ -36,15 +36,18 @@ After that, write what happened and why, and add a test that would have found it
 
 The new version must work with the current **and** the previous server version. Then you can go back without changing the server.
 
-## Headers for the hosting
+## How it runs
 
-```text
-Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' API-ADDRESS; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
-Strict-Transport-Security: max-age=31536000
-X-Content-Type-Options: nosniff
-Referrer-Policy: strict-origin-when-cross-origin
+The app is a Node server, not a folder of static files.
+
+```bash
+npm ci
+npm run build
+npm run start        # port 3000, or: npm run start -- -p 8080
 ```
 
-`'unsafe-inline'` is for styles only: React `style` and chart libraries need it. Never add it to `script-src`.
-
-Cache files in `assets/` for a year, because their names change with every build. Never cache `index.html`. Then a release or rollback works at the next page load.
+- Use Node 22 or later, and HTTPS in front of it.
+- Values that differ per environment, such as the backend address, are environment variables on the server. Never commit them. Only names that start with `NEXT_PUBLIC_` reach the browser.
+- The security headers come from `src/proxy.ts` and `next.config.ts`. The hosting must pass them on unchanged.
+- Files under `/_next/static/` may be cached for a year, because their names change with every build. Never cache pages: each one has its own security nonce.
+- Build once and use the same build everywhere. With more than one server, run the same build on all of them.

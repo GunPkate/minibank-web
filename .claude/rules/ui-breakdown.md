@@ -1,18 +1,18 @@
 ---
 paths:
   - "src/components/**"
-  - "src/pages/**"
+  - "src/app/**"
 ---
 
 # Breaking UI into small pieces
 
 | Level       | What it is                                | Lives in                                                    | Example                   |
 | ----------- | ----------------------------------------- | ----------------------------------------------------------- | ------------------------- |
-| 0 Token     | A color, size or shadow                   | `src/index.css`                                             | `brand-500`, `text-title` |
+| 0 Token     | A color, size or shadow                   | `src/app/globals.css`                                       | `brand-500`, `text-title` |
 | 1 Primitive | One control, no business meaning          | `components/ui/`                                            | `Button`, `Badge`         |
 | 2 Item      | A few primitives showing one thing        | Section folder, or `components/shared/` if two pages use it | `metric-card.tsx`         |
-| 3 Section   | One card or block with its data and state | `pages/<page>/<section>/`                                   | `recent-orders/`          |
-| 4 Page      | Title and grid of sections                | `pages/<page>/index.tsx`                                    | `dashboard/`              |
+| 3 Section   | One card or block with its data and state | `app/<page>/_sections/<section>/`                           | `recent-orders/`          |
+| 4 Page      | Title and grid of sections                | `app/<page>/page.tsx`                                       | `dashboard/`              |
 
 A piece only imports from levels below it.
 
@@ -21,7 +21,9 @@ A piece only imports from levels below it.
 - **Primitive**: `cva` variants, `cn()`, accepts `className`. No data, no outer margin.
 - **Item**: takes props and renders them. No fetching.
 - **Section**: owns its state and data. Passes plain props down.
-- **Page**: layout only. No tables, forms or chart options.
+- **Page**: layout only. No tables, forms or chart options. Sets `metadata` with the title.
+
+Server and client components: `nextjs.md`.
 
 ## Split when any is true
 

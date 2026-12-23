@@ -24,7 +24,9 @@ export class App {
 
 export const test = base.extend<{ app: App }>({
   app: async ({ page }, provide) => {
-    await provide(new App(page));
+    const app = new App(page);
+    await app.open("/");
+    await provide(app);
   },
 });
 export { expect };

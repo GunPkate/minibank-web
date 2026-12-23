@@ -5,6 +5,10 @@ test("FR-01 every page opens with its title and without errors", async ({
 }) => {
   const errors: string[] = [];
   app.page.on("pageerror", (error) => errors.push(error.message));
+  // Also catches scripts and styles that the security policy blocks
+  app.page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
   for (const { path, heading } of pages) {
     await app.open(path);
     await expect(

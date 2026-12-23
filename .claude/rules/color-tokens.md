@@ -5,7 +5,7 @@ paths:
 
 # Color tokens
 
-Values are in `src/index.css`. Each token has a light and a dark value, so one class covers both.
+Values are in `src/app/globals.css`. Each token has a light and a dark value, so one class covers both.
 
 ## Surfaces and lines
 
@@ -32,13 +32,13 @@ Values are in `src/index.css`. Each token has a light and a dark value, so one c
 
 ## Brand
 
-| Job                       | Class                                                                                   |
-| ------------------------- | --------------------------------------------------------------------------------------- |
-| Main action               | `bg-brand-500 text-white hover:bg-brand-600`                                            |
-| Active item, selected row | `bg-brand-soft text-brand-ink`                                                          |
-| Focus                     | Nothing to add: `src/index.css` draws a solid outline on every control. Never remove it |
+| Job                       | Class                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| Main action               | `bg-brand-500 text-white hover:bg-brand-600`                                                  |
+| Active item, selected row | `bg-brand-soft text-brand-ink`                                                                |
+| Focus                     | Nothing to add: `src/app/globals.css` draws a solid outline on every control. Never remove it |
 
-One main action per section. To change the brand, replace the whole `brand-50`–`brand-950` scale and the two dark `brand` values in `index.css`; do not edit components.
+One main action per section. To change the brand, replace the whole `brand-50`–`brand-950` scale and the two dark `brand` values in `globals.css`; do not edit components.
 
 ## Status
 

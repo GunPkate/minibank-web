@@ -1,8 +1,9 @@
 ---
 paths:
-  - "src/pages/**"
+  - "src/app/**"
   - "src/hooks/**"
   - "src/api/**"
+  - "src/server/**"
   - "src/utils/**"
 ---
 

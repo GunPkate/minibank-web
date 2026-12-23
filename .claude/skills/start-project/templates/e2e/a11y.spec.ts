@@ -10,10 +10,11 @@ for (const theme of ["light", "dark"]) {
     for (const { path } of pages) {
       await app.open(path);
       await expect(app.page.getByRole("heading", { level: 1 })).toBeVisible();
-      await app.page.evaluate(
-        (dark) => document.documentElement.classList.toggle("dark", dark),
-        theme === "dark",
-      );
+      await app.page.evaluate(async (dark) => {
+        document.documentElement.classList.toggle("dark", dark);
+        // Colors are read only after they stop changing
+        await Promise.all(document.getAnimations().map((a) => a.finished));
+      }, theme === "dark");
       const { violations } = await new AxeBuilder({ page: app.page })
         .withTags(tags)
         .analyze();

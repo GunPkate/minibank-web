@@ -39,7 +39,7 @@ Buttons, labels and menu items use `text-body font-medium`.
 
 ## Adding a size
 
-Change three places: `src/index.css`, the list in `src/utils/cn.ts` and the table above. If you forget the list, `cn()` reads the size as a color and drops it.
+Change three places: `src/app/globals.css`, the list in `src/utils/cn.ts` and the table above. If you forget the list, `cn()` reads the size as a color and drops it.
 
 ## Other alphabets
 

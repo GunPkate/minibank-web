@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * APP_URL unset -> builds the app and tests it on port 4173
+ * APP_URL unset -> builds the app and tests it on port 3100
  * APP_URL set   -> tests that address, for example staging
  */
 const appUrl = process.env.APP_URL;
@@ -16,7 +16,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: appUrl ?? "http://localhost:4173",
+    baseURL: appUrl ?? "http://localhost:3100",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
@@ -41,8 +41,9 @@ export default defineConfig({
   webServer: appUrl
     ? undefined
     : {
-        command: "npm run build && npm run preview",
-        url: "http://localhost:4173",
+        command: "npm run build && npm run start -- -p 3100",
+        url: "http://localhost:3100",
+        timeout: 180_000,
         reuseExistingServer: !process.env.CI,
       },
 });

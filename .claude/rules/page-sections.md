@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/pages/**"
+  - "src/app/**"
 ---
 
 # Sections per page
@@ -31,7 +31,7 @@ Use `grid grid-cols-12 gap-4 md:gap-6`. Everything is `col-span-12` on phones.
 ## Section folder
 
 ```text
-recent-orders/
+app/dashboard/_sections/recent-orders/
 ├── index.tsx        # card, state, composition
 ├── card-header.tsx  # title and actions
 ├── order-row.tsx    # one repeated item
